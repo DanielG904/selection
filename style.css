@@ -1,0 +1,52 @@
+@keyframes parallax {
+    100% {
+        transform: translateY(calc(var(--scroll-factor)*-250px))
+    }
+
+    0% {
+        transform: translateY(calc(var(--scroll-factor)*250px))
+    }
+}
+
+
+.parallax {
+    background-color: grey;
+    display: grid;
+     margin-block: 3em;
+    view-timeline-name: --3d-scroll;
+	view-timeline-axis: block;
+}
+
+.parallax > div {
+    aspect-ratio: 1/1;
+    grid-row: 1/1;
+    grid-column: 1/1;
+    border: 3px solid black;
+    height: 200px;
+    position: relative;
+    animation: linear parallax both;
+	animation-timeline: --3d-scroll;
+   
+}
+
+.one {
+    left: 100px;
+    top: -50px;
+    background-color: pink;
+    scale: 0.9;
+}
+
+.two {
+    left: 200px;
+    top: 0px;
+    background-color: greenyellow;
+    z-index: 99;
+    
+}
+
+.three {
+    left: 20px;
+    top: 100px;
+    background-color: gold;
+    scale: 0.7;
+}
